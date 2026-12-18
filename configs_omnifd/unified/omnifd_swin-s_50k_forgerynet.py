@@ -33,7 +33,7 @@ model = dict(
                 type='ImageClsHead',
                 in_channels=512,
                 num_classes=2,
-                loss_module=dict(type='CrossEntropyLoss', loss_weight=1.0),
+                loss_module=dict(type='CrossEntropyLoss', loss_weight=0.01),
             ),
             'spatial': dict(
                 type='SpatialHead',
@@ -48,7 +48,7 @@ model = dict(
                 type='VideoClsHead',
                 in_channels=512,
                 num_classes=2,
-                loss_module=dict(type='CrossEntropyLoss', loss_weight=0.25),
+                loss_module=dict(type='CrossEntropyLoss', loss_weight=0.01),
             ),
             'temporal': dict(
                 type='TemporalHead',
@@ -61,13 +61,13 @@ model = dict(
                     feat_channels=512,
                     latent_channels=512,
                     num_classes=1,
-                    loss_weight=0.25,
+                    loss_weight=0.01,
                     loss=dict(
                         cls_loss=dict(type='TadFocalLoss'),
-                        reg_loss=dict(type='DIOULoss')
+                        reg_loss=dict(type='DIOULoss'),
                     ),
                 ),
-            )
+            ),
         },
         train_tasks=train_tasks,
         test_tasks=test_tasks,

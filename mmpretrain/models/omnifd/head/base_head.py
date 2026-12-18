@@ -80,9 +80,9 @@ class UnifiedHead(BaseModule):
                 loss = {k.replace(task_name, f'{task_name}.{i}'): v for k, v in loss.items()}
                 losses.update(loss)
 
-            for name, auxiliary_module in self.auxiliary_modules.items():
-                loss = auxiliary_module.loss(feats, data_samples, self.decoder_modules)
-                losses.update(loss)
+        for name, auxiliary_module in self.auxiliary_modules.items():
+            loss = auxiliary_module.loss(feats, data_samples, self.decoder_modules)
+            losses.update(loss)
         return losses
 
     def predict(self,
